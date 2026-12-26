@@ -1,17 +1,38 @@
-# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+# ============================================================
+# Angular Template Forms Lab
+# Angular 21 | Vitest | Playwright | JSON Server
+# ============================================================
 
-# Compiled output
-/dist
-/tmp
-/out-tsc
-/bazel-out
+# ------------------------------------------------------------
+# Angular build outputs
+# ------------------------------------------------------------
+/dist/
+/tmp/
+/out-tsc/
+/bazel-out/
+/.angular/
+/.ng/
 
-# Node
-/node_modules
-npm-debug.log
-yarn-error.log
+# Legacy Angular CLI configuration
+/.angular-cli.json
 
+# ------------------------------------------------------------
+# Node.js dependencies
+# ------------------------------------------------------------
+/node_modules/
+
+# ------------------------------------------------------------
+# Logs
+# ------------------------------------------------------------
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# ------------------------------------------------------------
 # IDEs and editors
+# ------------------------------------------------------------
 .idea/
 .project
 .classpath
@@ -27,18 +48,53 @@ yarn-error.log
 !.vscode/launch.json
 !.vscode/extensions.json
 !.vscode/mcp.json
+
 .history/*
 
-# Miscellaneous
-/.angular/cache
+# ------------------------------------------------------------
+# Angular and TypeScript caches
+# ------------------------------------------------------------
+*.tsbuildinfo
 .sass-cache/
 /connect.lock
-/coverage
 /libpeerconnection.log
-testem.log
 /typings
-__screenshots__/
 
-# System files
+# ------------------------------------------------------------
+# Unit testing - Vitest
+# ------------------------------------------------------------
+/coverage/
+test-results/
+__screenshots__/
+testem.log
+
+# ------------------------------------------------------------
+# E2E testing - Playwright
+# ------------------------------------------------------------
+/playwright-report/
+/playwright/.cache/
+/test-results/
+/e2e/test-output/
+/blob-report/
+
+# ------------------------------------------------------------
+# Environment and secrets
+# ------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# ------------------------------------------------------------
+# Operating system files
+# ------------------------------------------------------------
 .DS_Store
 Thumbs.db
+
+# ------------------------------------------------------------
+# Temporary files
+# ------------------------------------------------------------
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
