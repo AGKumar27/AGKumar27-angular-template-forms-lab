@@ -1,0 +1,96 @@
+.app-header {
+    min-height: 76px;
+    padding: 1rem 2rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.brand-icon {
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 12px;
+    background: var(--color-primary);
+    color: white;
+
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.brand-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+
+    strong {
+        font-size: 1.125rem;
+    }
+
+    small {
+        color: var(--color-text-muted);
+    }
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.version-badge {
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.github-link {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+@media (max-width: 600px) {
+    .app-header {
+        padding: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .brand-content strong {
+        font-size: 0.95rem;
+    }
+
+    .brand-content small {
+        font-size: 0.7rem;
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}

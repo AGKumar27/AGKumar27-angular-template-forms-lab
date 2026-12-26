@@ -1,23 +1,59 @@
-import { TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+
 import { App } from './app';
 
 describe('App', () => {
+  let component: App;
+  let fixture: ComponentFixture<App>;
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
+      providers: [
+        provideRouter([])
+      ]
     }).compileComponents();
-  });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
+    fixture = TestBed.createComponent(App);
+    component = fixture.componentInstance;
 
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, angular-template-forms-lab');
+  });
+
+  it('should create the application', () => {
+    expect(component).toBeTruthy();
+  });
+
+  it('should render application header', () => {
+    const header = fixture.nativeElement.querySelector(
+      'app-header'
+    );
+
+    expect(header).toBeTruthy();
+  });
+
+  it('should render sidebar', () => {
+    const sidebar = fixture.nativeElement.querySelector(
+      'app-sidebar'
+    );
+
+    expect(sidebar).toBeTruthy();
+  });
+
+  it('should render router outlet', () => {
+    const routerOutlet = fixture.nativeElement.querySelector(
+      'router-outlet'
+    );
+
+    expect(routerOutlet).toBeTruthy();
+  });
+
+  it('should render application name', () => {
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.textContent).toContain(
+      'Angular Template Forms Lab'
+    );
   });
 });

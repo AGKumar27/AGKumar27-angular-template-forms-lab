@@ -1,0 +1,201 @@
+// ============================================================
+// Angular Template Forms Lab
+// Dashboard Component Styles
+// ============================================================
+
+:host {
+    display: block;
+    width: 100%;
+}
+
+.dashboard {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+// Dashboard Header
+.dashboard-header {
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, #fff7ed, #eef2ff);
+    border: 1px solid var(--color-border);
+
+    h1 {
+        margin: 0.75rem 0;
+        font-size: clamp(1.8rem, 4vw, 2.7rem);
+        color: var(--color-text);
+    }
+
+    p {
+        max-width: 750px;
+        line-height: 1.7;
+        color: var(--color-text-muted);
+    }
+}
+
+.eyebrow {
+    color: var(--color-primary);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+// Statistics
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    padding: 1.5rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    span {
+        color: var(--color-text-muted);
+    }
+
+    strong {
+        font-size: 2rem;
+        color: var(--color-primary);
+    }
+}
+
+// Learning Section
+.section-heading {
+    margin: 2rem 0 1.25rem;
+
+    h2 {
+        margin-bottom: 0.5rem;
+    }
+
+    p {
+        color: var(--color-text-muted);
+    }
+}
+
+// Chapter Cards
+.chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.chapter-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 1.5rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgb(15 23 42 / 8%);
+    }
+
+    h3 {
+        margin: 1rem 0 0.5rem;
+    }
+
+    p {
+        flex: 1;
+        color: var(--color-text-muted);
+        line-height: 1.6;
+    }
+}
+
+.chapter-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+}
+
+.chapter-number {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--color-primary);
+}
+
+// Status Badges
+.status {
+    padding: 0.35rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.available {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.upcoming {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+// Buttons
+.button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 0.75rem 1rem;
+    margin-top: 1rem;
+
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.button-primary {
+    background: var(--color-primary);
+    color: #fff;
+
+    &:hover {
+        background: var(--color-primary-hover);
+    }
+}
+
+.button-disabled {
+    background: #f1f5f9;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+// Responsive Design
+@media (max-width: 900px) {
+    .chapter-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-header {
+        padding: 1.25rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chapter-card {
+        padding: 1.25rem;
+    }
+}

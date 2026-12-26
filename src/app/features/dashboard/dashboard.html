@@ -1,0 +1,88 @@
+<section class="dashboard">
+
+    <header class="dashboard-header">
+
+        <div>
+            <span class="eyebrow">INTERACTIVE ANGULAR LEARNING</span>
+
+            <h1>Angular Template Forms Lab</h1>
+
+            <p>
+                Master Angular template-driven forms through practical examples,
+                detailed notes, interview preparation and automated testing.
+            </p>
+        </div>
+
+    </header>
+
+    <section class="stats-grid" aria-label="Learning statistics">
+
+        <article class="stat-card">
+            <span>Total Chapters</span>
+            <strong>{{ totalChapters() }}</strong>
+        </article>
+
+        <article class="stat-card">
+            <span>Completed</span>
+            <strong>{{ completedChapters() }}</strong>
+        </article>
+
+        <article class="stat-card">
+            <span>Progress</span>
+            <strong>{{ progressPercentage() }}%</strong>
+        </article>
+
+    </section>
+
+    <section class="learning-section">
+
+        <div class="section-heading">
+            <h2>Learning Path</h2>
+            <p>Select a chapter to begin learning.</p>
+        </div>
+
+        <div class="chapter-grid">
+
+            @for (chapter of chapters(); track chapter.id) {
+
+            <article class="chapter-card">
+
+                <div class="chapter-top">
+                    <span class="chapter-number">
+                        CHAPTER {{ chapter.id }}
+                    </span>
+
+                    @if (chapter.available) {
+                    <span class="status available">Available</span>
+                    } @else {
+                    <span class="status upcoming">Coming Soon</span>
+                    }
+                </div>
+
+                <h3>{{ chapter.title }}</h3>
+
+                <p>{{ chapter.description }}</p>
+
+                @if (chapter.available) {
+
+                <a class="button button-primary" [routerLink]="chapter.route">
+                    Start Learning →
+                </a>
+
+                } @else {
+
+                <span class="button button-disabled">
+                    Coming Soon
+                </span>
+
+                }
+
+            </article>
+
+            }
+
+        </div>
+
+    </section>
+
+</section>

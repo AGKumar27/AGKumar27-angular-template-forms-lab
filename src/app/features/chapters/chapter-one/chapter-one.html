@@ -1,0 +1,111 @@
+<section class="chapter-page">
+
+    <a routerLink="/dashboard" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+    <header class="chapter-header">
+
+        <span class="chapter-label">CHAPTER 01</span>
+
+        <h1>{{ title() }}</h1>
+
+        <p>
+            Learn how Angular applications are created, structured,
+            configured and prepared for template-driven forms development.
+        </p>
+
+    </header>
+
+    <section class="content-card">
+
+        <h2>Learning Objectives</h2>
+
+        <ul>
+            @for (objective of learningObjectives(); track objective) {
+            <li>{{ objective }}</li>
+            }
+        </ul>
+
+    </section>
+
+    <section class="content-card">
+
+        <h2>What is CRUD?</h2>
+
+        <p>
+            CRUD stands for Create, Read, Update and Delete.
+            These operations form the foundation of most data-driven applications.
+        </p>
+
+        <div class="crud-grid">
+
+            <div>
+                <strong>Create</strong>
+                <span>Add new records</span>
+            </div>
+
+            <div>
+                <strong>Read</strong>
+                <span>Retrieve existing records</span>
+            </div>
+
+            <div>
+                <strong>Update</strong>
+                <span>Modify existing records</span>
+            </div>
+
+            <div>
+                <strong>Delete</strong>
+                <span>Remove records</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="content-card">
+
+        <h2>Angular 5 vs Angular 21</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Angular 5</th>
+                        <th>Angular 21</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>NgModule-based applications</td>
+                        <td>Standalone components</td>
+                    </tr>
+
+                    <tr>
+                        <td>.angular-cli.json</td>
+                        <td>angular.json</td>
+                    </tr>
+
+                    <tr>
+                        <td>Older Angular CLI conventions</td>
+                        <td>Modern Angular CLI</td>
+                    </tr>
+
+                    <tr>
+                        <td>Bootstrap in original tutorial</td>
+                        <td>Reusable custom SCSS</td>
+                    </tr>
+
+                    <tr>
+                        <td>Older testing tools</td>
+                        <td>Vitest and Playwright</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</section>
