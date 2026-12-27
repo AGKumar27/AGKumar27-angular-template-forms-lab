@@ -1,12 +1,50 @@
+// ============================================================
+// Angular Template Forms Lab
+// Chapter 1: Introduction and Project Setup
+// Angular 21 | Custom SCSS | No Bootstrap
+// ============================================================
+
+// ============================================================
+// 1. Component Host
+// ============================================================
+
+:host {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+// ============================================================
+// 2. Chapter Layout
+// ============================================================
+
 .chapter-page {
-    max-width: 1100px;
+    width: 100%;
+    max-width: 1200px;
     margin: 0 auto;
 }
 
 .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+
     color: var(--color-primary);
     text-decoration: none;
     font-weight: 700;
+
+    transition: color 0.2s ease;
+
+    &:hover {
+        color: var(--color-primary-hover);
+        text-decoration: underline;
+    }
+
+    &:focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 3px;
+        border-radius: 4px;
+    }
 }
 
 .chapter-header {
@@ -15,21 +53,39 @@
     h1 {
         margin: 0.75rem 0;
         font-size: clamp(1.8rem, 4vw, 2.5rem);
+        font-weight: 800;
+        line-height: 1.2;
+        color: var(--color-text);
     }
 
     p {
+        max-width: 850px;
+        margin-top: 1rem;
+
         color: var(--color-text-muted);
         line-height: 1.7;
     }
 }
 
 .chapter-label {
+    display: inline-block;
+
+    color: var(--color-primary);
+
     font-size: 0.75rem;
     font-weight: 800;
-    color: var(--color-primary);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
+// ============================================================
+// 3. Reusable Content Cards
+// ============================================================
+
 .content-card {
+    width: 100%;
+    min-width: 0;
+
     padding: 1.75rem;
     margin-bottom: 1.5rem;
 
@@ -39,6 +95,24 @@
 
     h2 {
         margin-top: 0;
+        margin-bottom: 1rem;
+
+        color: var(--color-text);
+        line-height: 1.35;
+    }
+
+    h3 {
+        margin-top: 1.5rem;
+        margin-bottom: 0.75rem;
+
+        color: var(--color-text);
+    }
+
+    h4 {
+        margin-top: 1.25rem;
+        margin-bottom: 0.75rem;
+
+        color: var(--color-text);
     }
 
     p,
@@ -46,40 +120,233 @@
         line-height: 1.8;
     }
 
+    p {
+        color: var(--color-text-muted);
+    }
+
+    ul {
+        padding-left: 1.5rem;
+    }
+
     li {
         margin-bottom: 0.5rem;
     }
+
+    a {
+        color: var(--color-primary);
+        text-underline-offset: 3px;
+
+        &:hover {
+            color: var(--color-primary-hover);
+        }
+    }
 }
+
+// ============================================================
+// 4. CRUD Introduction Cards
+// ============================================================
 
 .crud-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1rem;
 
-    margin-top: 1.5rem;
+    margin: 1.5rem 0;
 
-    div {
-        padding: 1.25rem;
-        border-radius: var(--radius-md);
-        background: var(--color-background);
-
+    >div {
         display: flex;
         flex-direction: column;
         gap: 0.5rem;
+
+        min-width: 0;
+        padding: 1.25rem;
+
+        background: var(--color-background);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+
+        transition:
+            transform 0.2s ease,
+            box-shadow 0.2s ease;
+
+        &:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgb(15 23 42 / 8%);
+        }
     }
 
     strong {
         color: var(--color-primary);
+        font-size: 1rem;
     }
 
     span {
-        font-size: 0.875rem;
         color: var(--color-text-muted);
+        font-size: 0.875rem;
+        line-height: 1.5;
     }
 }
 
-.table-wrapper {
+// ============================================================
+// 5. Code Blocks
+// ============================================================
+
+.code-block {
+    width: 100%;
+    max-width: 100%;
     overflow-x: auto;
+
+    padding: 1rem;
+    margin: 1rem 0;
+
+    background: #172033;
+    color: #e2e8f0;
+
+    border: 1px solid #334155;
+    border-radius: var(--radius-md);
+
+    pre {
+        margin: 0;
+        padding: 0;
+
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    code {
+        color: inherit;
+
+        font-family:
+            Consolas,
+            "Courier New",
+            monospace;
+
+        font-size: 0.875rem;
+        line-height: 1.7;
+    }
+}
+
+// Inline Code
+.content-card>p code,
+.content-card li code {
+    padding: 0.2rem 0.4rem;
+
+    background: var(--color-background);
+    color: var(--color-primary);
+
+    border-radius: 4px;
+
+    font-family:
+        Consolas,
+        "Courier New",
+        monospace;
+
+    font-size: 0.875em;
+}
+
+// ============================================================
+// 6. Interactive CLI and Project Structure Explorers
+// ============================================================
+
+.cli-explorer {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 1.5rem;
+
+    margin-top: 1.5rem;
+}
+
+.command-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.command-button {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 46px;
+    padding: 0.875rem 1rem;
+
+    background: var(--color-surface);
+    color: var(--color-text);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+
+    &:hover {
+        background: var(--color-background);
+        border-color: var(--color-primary);
+    }
+
+    &.active {
+        background: var(--color-primary-light);
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+        font-weight: 700;
+    }
+
+    &:focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+}
+
+.command-details {
+    min-width: 0;
+    padding: 1.5rem;
+
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    h3 {
+        margin-top: 0;
+        margin-bottom: 0.75rem;
+        color: var(--color-text);
+    }
+
+    h4 {
+        margin-top: 1.25rem;
+        margin-bottom: 0.5rem;
+        color: var(--color-text);
+    }
+
+    p {
+        color: var(--color-text-muted);
+        line-height: 1.7;
+    }
+
+    .code-block {
+        margin: 0.75rem 0 1rem;
+    }
+}
+
+// ============================================================
+// 7. Angular Version Comparison Tables
+// ============================================================
+
+.table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
 }
 
 table {
@@ -89,27 +356,455 @@ table {
     th,
     td {
         padding: 1rem;
+
         text-align: left;
+        vertical-align: top;
+        line-height: 1.6;
+
         border-bottom: 1px solid var(--color-border);
     }
 
-    th {
+    thead th {
         background: var(--color-background);
+        color: var(--color-text);
+
+        font-size: 0.875rem;
+        font-weight: 800;
+    }
+
+    tbody td {
+        color: var(--color-text-muted);
+    }
+
+    tbody td strong {
+        color: var(--color-text);
+    }
+
+    tbody tr {
+        transition: background 0.2s ease;
+
+        &:hover {
+            background: var(--color-background);
+        }
+    }
+
+    tbody tr:last-child td {
+        border-bottom: none;
     }
 }
 
-@media (max-width: 768px) {
+// ============================================================
+// 8. Information Notes
+// ============================================================
+
+.info-note {
+    padding: 1rem 1.25rem;
+    margin-top: 1.25rem;
+
+    background: var(--color-primary-light);
+    color: var(--color-text);
+
+    border-left: 4px solid var(--color-primary);
+    border-radius: var(--radius-md);
+
+    line-height: 1.7;
+}
+
+// ============================================================
+// 9. FAQ and Interview Accordions
+// ============================================================
+
+.accordion-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.accordion-item {
+    overflow: hidden;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.accordion-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    width: 100%;
+    min-height: 54px;
+    padding: 1rem 1.25rem;
+
+    background: var(--color-background);
+    color: var(--color-text);
+    border: none;
+
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+
+    &:hover {
+        background: var(--color-primary-light);
+    }
+
+    &:focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: -3px;
+    }
+
+    >span:last-child {
+        flex-shrink: 0;
+        color: var(--color-primary);
+        font-size: 1.25rem;
+        font-weight: 700;
+    }
+}
+
+.accordion-content {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--color-border);
+
+    p {
+        margin: 0;
+        color: var(--color-text-muted);
+        line-height: 1.8;
+    }
+}
+
+// ============================================================
+// 10. Interview Question Level Badges
+// ============================================================
+
+.level-badge {
+    display: inline-block;
+
+    margin-right: 0.5rem;
+    padding: 0.25rem 0.5rem;
+
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+    border-radius: 999px;
+
+    font-size: 0.7rem;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+// ============================================================
+// 11. Interview Question Filters
+// ============================================================
+
+.filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+}
+
+.filter-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 42px;
+    padding: 0.65rem 1rem;
+
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+
+    &:hover {
+        background: var(--color-background);
+        border-color: var(--color-primary);
+    }
+
+    &.active {
+        background: var(--color-primary);
+        border-color: var(--color-primary);
+        color: #fff;
+    }
+
+    &:focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 3px;
+    }
+}
+
+// ============================================================
+// 12. Knowledge Quiz Question Cards
+// ============================================================
+
+.quiz-question {
+    min-width: 0;
+    margin: 1.5rem 0;
+    padding: 1.25rem;
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    legend {
+        max-width: 100%;
+        padding: 0 0.5rem;
+
+        color: var(--color-text);
+        font-weight: 700;
+        line-height: 1.6;
+    }
+}
+
+// ============================================================
+// 13. Quiz Answer Options
+// ============================================================
+
+.quiz-option {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    padding: 0.75rem;
+    margin: 0.5rem 0;
+
+    color: var(--color-text);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+
+    &:hover {
+        background: var(--color-background);
+        border-color: var(--color-border);
+    }
+
+    input {
+        flex-shrink: 0;
+        width: 16px;
+        height: 16px;
+
+        accent-color: var(--color-primary);
+        cursor: pointer;
+    }
+
+    input:disabled {
+        cursor: not-allowed;
+    }
+
+    &:has(input:checked) {
+        background: var(--color-primary-light);
+        border-color: var(--color-primary);
+    }
+}
+
+// ============================================================
+// 14. Quiz Answer Explanations
+// ============================================================
+
+.quiz-explanation {
+    padding: 0.875rem 1rem;
+    margin-top: 1rem;
+
+    background: var(--color-primary-light);
+    color: var(--color-text);
+
+    border-left: 3px solid var(--color-primary);
+    border-radius: var(--radius-md);
+
+    line-height: 1.7;
+}
+
+// ============================================================
+// 15. Quiz Action Buttons
+// ============================================================
+
+.quiz-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    padding: 0.875rem 1.25rem;
+
+    background: var(--color-primary);
+    color: #fff;
+
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-md);
+
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        opacity 0.2s ease;
+
+    &:hover:not(:disabled) {
+        background: var(--color-primary-hover);
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    &.secondary {
+        background: var(--color-surface);
+        color: var(--color-primary);
+
+        &:hover:not(:disabled) {
+            background: var(--color-primary-light);
+        }
+    }
+
+    &:focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 3px;
+    }
+}
+
+// ============================================================
+// 16. Quiz Result
+// ============================================================
+
+.quiz-result {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+
+    background: #dcfce7;
+    color: #166534;
+
+    border: 1px solid #86efac;
+    border-radius: var(--radius-lg);
+
+    h3 {
+        margin-top: 0;
+        color: #166534;
+    }
+
+    p {
+        margin-bottom: 0;
+        color: #166534;
+    }
+}
+
+// ============================================================
+// 17. Responsive Design: Tablets
+// ============================================================
+
+@media (max-width: 900px) {
+    .cli-explorer {
+        grid-template-columns: 1fr;
+    }
+
+    .command-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .crud-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+// ============================================================
+// 18. Responsive Design: Mobile
+// ============================================================
+
+@media (max-width: 768px) {
+    .chapter-header {
+        margin-bottom: 1.5rem;
     }
 
     .content-card {
         padding: 1.25rem;
     }
+
+    .command-details {
+        padding: 1rem;
+    }
+
+    table {
+        min-width: 600px;
+    }
 }
 
-@media (max-width: 420px) {
-    .crud-grid {
+@media (max-width: 480px) {
+
+    .crud-grid,
+    .command-list {
         grid-template-columns: 1fr;
+    }
+
+    .content-card {
+        padding: 1rem;
+    }
+
+    .quiz-question {
+        padding: 1rem;
+    }
+
+    .quiz-actions {
+        flex-direction: column;
+    }
+
+    .action-button {
+        width: 100%;
+    }
+
+    .filter-button {
+        flex: 1 1 auto;
+    }
+
+    .accordion-trigger {
+        padding: 0.875rem;
+        font-size: 0.875rem;
+    }
+}
+
+// ============================================================
+// 19. Reduced Motion Accessibility
+// ============================================================
+
+@media (prefers-reduced-motion: reduce) {
+
+    .back-link,
+    .crud-grid>div,
+    .command-button,
+    .accordion-trigger,
+    .filter-button,
+    .quiz-option,
+    .action-button {
+        transition: none;
     }
 }

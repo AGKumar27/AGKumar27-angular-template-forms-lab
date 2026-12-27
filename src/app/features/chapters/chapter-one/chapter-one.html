@@ -1,111 +1,734 @@
-<section class="chapter-page">
+<!-- ====================================================== -->
+<!-- Chapter Navigation -->
+<!-- ====================================================== -->
 
-    <a routerLink="/dashboard" class="back-link">
-        ← Back to Dashboard
-    </a>
+<a routerLink="/dashboard" class="back-link">
+    ← Back to Dashboard
+</a>
 
-    <header class="chapter-header">
+<header class="chapter-header">
+    <span class="chapter-label">CHAPTER 01</span>
 
-        <span class="chapter-label">CHAPTER 01</span>
+    <h1>{{ title() }}</h1>
 
-        <h1>{{ title() }}</h1>
+    <p>
+        Learn Angular project setup, CLI commands, application architecture,
+        testing tools, and modern Angular 21 development practices.
+    </p>
+</header>
 
-        <p>
-            Learn how Angular applications are created, structured,
-            configured and prepared for template-driven forms development.
-        </p>
+<!-- ====================================================== -->
+<!-- 1. Learning Objectives -->
+<!-- ====================================================== -->
 
-    </header>
+<section class="content-card">
+    <h2>Learning Objectives</h2>
 
-    <section class="content-card">
+    <ul>
+        @for (objective of learningObjectives(); track objective) {
+        <li>{{ objective }}</li>
+        }
+    </ul>
+</section>
 
-        <h2>Learning Objectives</h2>
+<!-- ====================================================== -->
+<!-- 2. Introduction to CRUD -->
+<!-- ====================================================== -->
 
-        <ul>
-            @for (objective of learningObjectives(); track objective) {
-            <li>{{ objective }}</li>
+<section class="content-card">
+    <h2>1. Introduction to CRUD</h2>
+
+    <p>
+        CRUD stands for Create, Read, Update, and Delete.
+        These operations form the foundation of most data-driven applications.
+    </p>
+
+    <div class="crud-grid">
+
+        <div>
+            <strong>Create</strong>
+            <span>Add new records</span>
+        </div>
+
+        <div>
+            <strong>Read</strong>
+            <span>Retrieve existing records</span>
+        </div>
+
+        <div>
+            <strong>Update</strong>
+            <span>Modify existing records</span>
+        </div>
+
+        <div>
+            <strong>Delete</strong>
+            <span>Remove records</span>
+        </div>
+
+    </div>
+
+    <h3>Practical Example</h3>
+
+    <p>
+        Consider an Employee Management application.
+        Users can create employee records, view employee details,
+        update employee information, and delete records.
+    </p>
+
+    <p>
+        In upcoming chapters, we will implement these operations using
+        Angular template-driven forms, HttpClient, RxJS, and JSON Server.
+    </p>
+</section>
+
+<!-- ====================================================== -->
+<!-- 3. Development Environment -->
+<!-- ====================================================== -->
+
+<section class="content-card">
+    <h2>2. Development Environment</h2>
+
+    <h3>Node.js</h3>
+
+    <p>
+        Node.js provides the runtime required by Angular development tools.
+        Install a Node.js version compatible with your Angular version.
+    </p>
+
+    <p>
+        Official download:
+        <a href="https://nodejs.org/en/download/" target="_blank" rel="noopener noreferrer">
+            Node.js Downloads
+        </a>
+    </p>
+
+    <h3>Verify Node.js and npm</h3>
+
+    <div class="code-block">
+        <pre><code>node -v
+npm -v</code></pre>
+    </div>
+
+    <h3>Angular CLI</h3>
+
+    <p>
+        Angular CLI automates project generation, development,
+        building, testing, and application maintenance.
+    </p>
+
+    <div class="code-block">
+        <pre><code>npm install -g &#64;angular/cli
+ng version</code></pre>
+    </div>
+
+    <h3>Our Existing Project</h3>
+
+    <div class="code-block">
+        <pre><code>cd C:\MyWorkspace\angular-template-forms-lab
+code .
+ng serve</code></pre>
+    </div>
+
+    <p>
+        Since this application already exists, we do not need to execute
+        <code>ng new</code> again.
+    </p>
+</section>
+
+<!-- ====================================================== -->
+<!-- 4. Interactive Angular CLI Explorer -->
+<!-- ====================================================== -->
+
+<section class="content-card">
+    <span class="chapter-label">INTERACTIVE DEMONSTRATION</span>
+
+    <h2>3. Angular CLI Command Explorer</h2>
+
+    <p>
+        Select an Angular CLI command to understand its syntax,
+        purpose, and practical usage.
+    </p>
+
+    <div class="cli-explorer">
+
+        <!-- Command Selection -->
+
+        <div class="command-list">
+
+            @for (command of cliCommands(); track command.id) {
+
+            <button type="button" class="command-button" [class.active]="selectedCommandId() === command.id"
+                [attr.aria-pressed]="selectedCommandId() === command.id" (click)="selectCommand(command.id)">
+                {{ command.name }}
+            </button>
+
             }
-        </ul>
 
-    </section>
+        </div>
 
-    <section class="content-card">
+        <!-- Command Details -->
 
-        <h2>What is CRUD?</h2>
+        <div class="command-details" aria-live="polite">
 
-        <p>
-            CRUD stands for Create, Read, Update and Delete.
-            These operations form the foundation of most data-driven applications.
+            @if (selectedCommand(); as command) {
+
+            <h3>{{ command.name }}</h3>
+
+            <p>{{ command.description }}</p>
+
+            <h4>Command</h4>
+
+            <div class="code-block">
+                <pre><code>{{ command.command }}</code></pre>
+            </div>
+
+            <h4>Practical Example</h4>
+
+            <div class="code-block">
+                <pre><code>{{ command.example }}</code></pre>
+            </div>
+
+            <h4>Explanation</h4>
+
+            <p>{{ command.explanation }}</p>
+
+            }
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ====================================================== -->
+<!-- 5. Interactive Project Structure Explorer -->
+<!-- ====================================================== -->
+
+<section class="content-card">
+    <span class="chapter-label">INTERACTIVE DEMONSTRATION</span>
+
+    <h2>4. Angular 21 Project Structure Explorer</h2>
+
+    <p>
+        Select a file or folder to understand its responsibility
+        in our Angular application.
+    </p>
+
+    <div class="cli-explorer">
+
+        <!-- Project Files -->
+
+        <div class="command-list">
+
+            @for (file of projectFiles(); track file.path) {
+
+            <button type="button" class="command-button" [class.active]="selectedProjectFile() === file.path"
+                [attr.aria-pressed]="selectedProjectFile() === file.path" (click)="selectProjectFile(file.path)">
+                {{ file.path }}
+            </button>
+
+            }
+
+        </div>
+
+        <!-- File Details -->
+
+        <div class="command-details" aria-live="polite">
+
+            @if (activeProjectFile(); as file) {
+
+            <h3>{{ file.path }}</h3>
+
+            <p>
+                <strong>{{ file.description }}</strong>
+            </p>
+
+            <p>{{ file.purpose }}</p>
+
+            }
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ====================================================== -->
+<!-- 6. Standalone Components -->
+<!-- ====================================================== -->
+
+<section class="content-card">
+    <h2>5. Standalone Components</h2>
+
+    <p>
+        Modern Angular applications can use standalone components.
+        These components declare their template dependencies directly
+        through the <code>imports</code> property.
+    </p>
+
+    <div class="code-block">
+        <pre><code>import &#123; Component &#125; from '&#64;angular/core';
+
+&#64;Component(&#123;
+  selector: 'app-example',
+  imports: [],
+  template: '&lt;h1&gt;Hello Angular&lt;/h1&gt;'
+&#125;)
+export class Example &#123;&#125;</code></pre>
+    </div>
+
+    <h3>Benefits</h3>
+
+    <ul>
+        <li>Reduced NgModule boilerplate</li>
+        <li>Explicit component dependencies</li>
+        <li>Improved feature organization</li>
+        <li>Convenient lazy loading</li>
+        <li>Reusable components</li>
+    </ul>
+
+    <p>
+        NgModules are still supported, but standalone components
+        are preferred for new Angular development.
+    </p>
+</section>
+
+<!-- ====================================================== -->
+<!-- 7. Angular 5 vs Angular 21 -->
+<!-- ====================================================== -->
+
+<section class="content-card">
+    <h2>6. Angular 5 vs Angular 21</h2>
+
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Concept</th>
+                    <th>Angular 5</th>
+                    <th>Angular 21</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @for (item of comparisons(); track item.concept) {
+
+                <tr>
+                    <td>
+                        <strong>{{ item.concept }}</strong>
+                    </td>
+
+                    <td>{{ item.angular5 }}</td>
+
+                    <td>{{ item.angular21 }}</td>
+                </tr>
+
+                }
+
+            </tbody>
+        </table>
+
+    </div>
+</section>
+
+<!-- ====================================================== -->
+<!-- 8. Legacy and Deprecated Concepts -->
+<!-- ====================================================== -->
+
+<section class="content-card">
+    <h2>7. Legacy and Deprecated Concepts</h2>
+
+    <p>
+        When modernizing Angular 5 tutorials, it is important to
+        distinguish removed APIs, deprecated APIs, and older approaches
+        that remain supported.
+    </p>
+
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Older Approach</th>
+                    <th>Modern Approach</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>.angular-cli.json</td>
+                    <td>angular.json</td>
+                </tr>
+
+                <tr>
+                    <td>AppModule bootstrap</td>
+                    <td>bootstrapApplication</td>
+                </tr>
+
+                <tr>
+                    <td>NgModule declarations for every component</td>
+                    <td>Standalone components</td>
+                </tr>
+
+                <tr>
+                    <td>*ngIf</td>
+                    <td>&#64;if</td>
+                </tr>
+
+                <tr>
+                    <td>*ngFor</td>
+                    <td>&#64;for</td>
+                </tr>
+
+                <tr>
+                    <td>Older Angular CLI naming conventions</td>
+                    <td>Modern concise component filenames</td>
+                </tr>
+
+                <tr>
+                    <td>Bootstrap 3 in the original tutorial</td>
+                    <td>Custom reusable SCSS</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <p class="info-note">
+        Note: An older approach is not necessarily deprecated.
+        For example, NgModules remain supported.
+        We will identify actual deprecations separately in later chapters.
+    </p>
+</section>
+
+<!-- ====================================================== -->
+<!-- 9. Custom SCSS -->
+<!-- ====================================================== -->
+
+<section class="content-card">
+    <h2>8. Custom SCSS and Reusable Styling</h2>
+
+    <p>
+        Our application uses SCSS rather than Bootstrap.
+        Shared design tokens maintain consistent colors,
+        spacing, and component appearance.
+    </p>
+
+    <div class="code-block">
+        <pre><code>:root &#123;
+  --color-primary: #c0262d;
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --radius-md: 10px;
+&#125;</code></pre>
+    </div>
+
+    <h3>Benefits</h3>
+
+    <ul>
+        <li>Consistent application appearance</li>
+        <li>Reusable variables and mixins</li>
+        <li>Responsive layouts</li>
+        <li>Component-specific styling</li>
+        <li>Reduced dependency on external UI frameworks</li>
+    </ul>
+</section>
+
+<!-- ====================================================== -->
+<!-- 10. JSON Server and RxJS -->
+<!-- ====================================================== -->
+
+<section class="content-card">
+    <h2>9. Introduction to JSON Server and RxJS</h2>
+
+    <h3>JSON Server</h3>
+
+    <p>
+        JSON Server provides REST-style endpoints for development.
+        We will use it to store and retrieve sample employee records.
+    </p>
+
+    <div class="code-block">
+        <pre><code>npm install --save-dev json-server</code></pre>
+    </div>
+
+    <h3>RxJS</h3>
+
+    <p>
+        RxJS supports asynchronous programming using Observables
+        and operators.
+    </p>
+
+    <p>
+        In upcoming chapters, we will use Angular HttpClient
+        and RxJS operators to perform CRUD operations.
+    </p>
+
+    <div class="code-block">
+        <pre><code>this.http.get&lt;Employee[]&gt;('/employees')</code></pre>
+    </div>
+
+    <p class="info-note">
+        This is an illustrative HTTP request expression.
+        We will implement the complete service and API configuration
+        in the CRUD chapter.
+    </p>
+</section>
+
+<!-- ====================================================== -->
+<!-- 11. Testing Strategy -->
+<!-- ====================================================== -->
+
+<section class="content-card">
+    <h2>10. Testing Strategy</h2>
+
+    <h3>Vitest Unit Testing</h3>
+
+    <p>
+        Vitest verifies individual components, services,
+        and application behavior.
+    </p>
+
+    <div class="code-block">
+        <pre><code>ng test --watch=false</code></pre>
+    </div>
+
+    <h3>Playwright E2E Testing</h3>
+
+    <p>
+        Playwright automates browser interactions to verify
+        navigation, forms, and complete user workflows.
+    </p>
+
+    <div class="code-block">
+        <pre><code>npm install --save-dev &#64;playwright/test
+npx playwright install chromium
+npx playwright test</code></pre>
+    </div>
+
+    <p>
+        We will create Playwright tests for the dashboard,
+        chapter navigation, and interactive learning examples.
+    </p>
+</section>
+
+<!-- ====================================================== -->
+<!-- 12. GitHub Workflow -->
+<!-- ====================================================== -->
+
+<section class="content-card">
+    <h2>11. GitHub Workflow</h2>
+
+    <p>
+        After completing each chapter, we will build,
+        test, commit, and push the implementation.
+    </p>
+
+    <div class="code-block">
+        <pre><code>ng build
+ng test --watch=false
+
+git status
+git add .
+git commit -m "feat: complete chapter one"
+git push origin main</code></pre>
+    </div>
+</section>
+
+<!-- ====================================================== -->
+<!-- 13. Frequently Asked Questions -->
+<!-- ====================================================== -->
+
+<section class="content-card">
+    <h2>12. Frequently Asked Questions</h2>
+
+    <div class="accordion-list">
+
+        @for (faq of faqs(); track faq.question; let i = $index) {
+
+        <div class="accordion-item">
+
+            <button type="button" class="accordion-trigger" [attr.aria-expanded]="expandedFaqIndex() === i"
+                (click)="toggleFaq(i)">
+                <span>{{ faq.question }}</span>
+
+                <span aria-hidden="true">
+                    {{ expandedFaqIndex() === i ? '−' : '+' }}
+                </span>
+            </button>
+
+            @if (expandedFaqIndex() === i) {
+
+            <div class="accordion-content">
+                <p>{{ faq.answer }}</p>
+            </div>
+
+            }
+
+        </div>
+
+        }
+
+    </div>
+</section>
+
+<!-- ====================================================== -->
+<!-- 14. Interview Questions -->
+<!-- ====================================================== -->
+
+<section class="content-card">
+    <h2>13. Interview Questions</h2>
+
+    <div class="filter-group" aria-label="Interview question level">
+
+        <button type="button" class="filter-button" [class.active]="selectedInterviewLevel() === 'All'"
+            (click)="selectInterviewLevel('All')">
+            All
+        </button>
+
+        <button type="button" class="filter-button" [class.active]="selectedInterviewLevel() === 'Beginner'"
+            (click)="selectInterviewLevel('Beginner')">
+            Beginner
+        </button>
+
+        <button type="button" class="filter-button" [class.active]="selectedInterviewLevel() === 'Intermediate'"
+            (click)="selectInterviewLevel('Intermediate')">
+            Intermediate
+        </button>
+
+        <button type="button" class="filter-button" [class.active]="selectedInterviewLevel() === 'Advanced'"
+            (click)="selectInterviewLevel('Advanced')">
+            Advanced
+        </button>
+
+        <button type="button" class="filter-button" [class.active]="selectedInterviewLevel() === 'Architect'"
+            (click)="selectInterviewLevel('Architect')">
+            Architect
+        </button>
+
+    </div>
+
+    <div class="accordion-list">
+
+        @for (
+        item of filteredInterviewQuestions();
+        track item.question;
+        let i = $index
+        ) {
+
+        <div class="accordion-item">
+
+            <button type="button" class="accordion-trigger" [attr.aria-expanded]="expandedInterviewIndex() === i"
+                (click)="toggleInterview(i)">
+                <span>
+                    <small class="level-badge">{{ item.level }}</small>
+                    {{ item.question }}
+                </span>
+
+                <span aria-hidden="true">
+                    {{ expandedInterviewIndex() === i ? '−' : '+' }}
+                </span>
+            </button>
+
+            @if (expandedInterviewIndex() === i) {
+
+            <div class="accordion-content">
+                <p>{{ item.answer }}</p>
+            </div>
+
+            }
+
+        </div>
+
+        }
+
+    </div>
+</section>
+
+<!-- ====================================================== -->
+<!-- 15. Chapter Knowledge Quiz -->
+<!-- ====================================================== -->
+
+<section class="content-card">
+    <span class="chapter-label">INTERACTIVE ASSESSMENT</span>
+
+    <h2>14. Chapter 1 Knowledge Quiz</h2>
+
+    <p>
+        Test your understanding of Angular project setup
+        and development fundamentals.
+    </p>
+
+    @for (
+    question of quizQuestions();
+    track question.question;
+    let i = $index
+    ) {
+
+    <fieldset class="quiz-question">
+
+        <legend>
+            {{ i + 1 }}. {{ question.question }}
+        </legend>
+
+        @for (
+        option of question.options;
+        track option;
+        let j = $index
+        ) {
+
+        <label class="quiz-option">
+
+            <input type="radio" [name]="'question-' + i" [checked]="quizAnswers()[i] === j" [disabled]="quizSubmitted()"
+                (change)="selectQuizAnswer(i, j)" />
+
+            <span>{{ option }}</span>
+
+        </label>
+
+        }
+
+        @if (quizSubmitted()) {
+
+        <p class="quiz-explanation">
+            {{ question.explanation }}
         </p>
 
-        <div class="crud-grid">
+        }
 
-            <div>
-                <strong>Create</strong>
-                <span>Add new records</span>
-            </div>
+    </fieldset>
 
-            <div>
-                <strong>Read</strong>
-                <span>Retrieve existing records</span>
-            </div>
+    }
 
-            <div>
-                <strong>Update</strong>
-                <span>Modify existing records</span>
-            </div>
+    <div class="quiz-actions">
 
-            <div>
-                <strong>Delete</strong>
-                <span>Remove records</span>
-            </div>
+        <button type="button" class="action-button" [disabled]="!quizComplete() || quizSubmitted()"
+            (click)="submitQuiz()">
+            Submit Answers
+        </button>
 
-        </div>
+        <button type="button" class="action-button secondary" (click)="resetQuiz()">
+            Reset Quiz
+        </button>
 
-    </section>
+    </div>
 
-    <section class="content-card">
+    @if (quizSubmitted()) {
 
-        <h2>Angular 5 vs Angular 21</h2>
+    <div class="quiz-result" role="status">
 
-        <div class="table-wrapper">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Angular 5</th>
-                        <th>Angular 21</th>
-                    </tr>
-                </thead>
+        <h3>
+            Your Score:
+            {{ quizScore() }} / {{ quizQuestions().length }}
+        </h3>
 
-                <tbody>
-                    <tr>
-                        <td>NgModule-based applications</td>
-                        <td>Standalone components</td>
-                    </tr>
+        <p>
+            Review the explanations above and try again
+            to improve your understanding.
+        </p>
 
-                    <tr>
-                        <td>.angular-cli.json</td>
-                        <td>angular.json</td>
-                    </tr>
+    </div>
 
-                    <tr>
-                        <td>Older Angular CLI conventions</td>
-                        <td>Modern Angular CLI</td>
-                    </tr>
-
-                    <tr>
-                        <td>Bootstrap in original tutorial</td>
-                        <td>Reusable custom SCSS</td>
-                    </tr>
-
-                    <tr>
-                        <td>Older testing tools</td>
-                        <td>Vitest and Playwright</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-    </section>
+    }
 
 </section>
