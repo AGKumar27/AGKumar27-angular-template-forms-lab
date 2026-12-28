@@ -1,0 +1,127 @@
+<section class="version-comparison">
+
+    <!-- ====================================================== -->
+    <!-- Header -->
+    <!-- ====================================================== -->
+
+    <header class="section-header">
+        <div>
+            <h2>{{ heading() }}</h2>
+
+            <p>
+                Compare legacy Angular approaches with modern Angular 21
+                development practices.
+            </p>
+        </div>
+    </header>
+
+    <!-- ====================================================== -->
+    <!-- Search -->
+    <!-- ====================================================== -->
+
+    <div class="search-panel">
+
+        <label for="comparison-search">
+            Search Concepts
+        </label>
+
+        <div class="search-controls">
+
+            <input id="comparison-search" type="search" placeholder="Search Angular concepts" [value]="searchTerm()"
+                (input)="updateSearchTerm($any($event.target).value)" />
+
+            <button type="button" class="reset-button" (click)="resetSearch()">
+                Clear
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- Comparison Table -->
+    <!-- ====================================================== -->
+
+    @if (filteredComparisons().length > 0) {
+
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Concept</th>
+                    <th>Angular 5</th>
+                    <th>Angular 21</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @for (item of filteredComparisons(); track item.id) {
+
+                <tr>
+                    <td>
+                        <strong>{{ item.concept }}</strong>
+                    </td>
+
+                    <td>{{ item.angular5 }}</td>
+
+                    <td>{{ item.angular21 }}</td>
+
+                    <td>
+
+                        @if (item.explanation) {
+
+                        <button type="button" class="details-button" [attr.aria-expanded]="expandedItemId() === item.id"
+                            (click)="toggleExplanation(item.id)">
+                            {{ expandedItemId() === item.id ? 'Hide' : 'View' }}
+                        </button>
+
+                        } @else {
+
+                        <span class="not-available">N/A</span>
+
+                        }
+
+                    </td>
+                </tr>
+
+                @if (expandedItemId() === item.id && item.explanation) {
+
+                <tr class="explanation-row">
+                    <td colspan="4">
+                        <div class="explanation-content">
+                            {{ item.explanation }}
+                        </div>
+                    </td>
+                </tr>
+
+                }
+
+                }
+
+            </tbody>
+        </table>
+
+    </div>
+
+    } @else {
+
+    <div class="empty-state" role="status">
+        <h3>No matching concepts</h3>
+        <p>Try another search term or clear the search.</p>
+    </div>
+
+    }
+
+    <!-- ====================================================== -->
+    <!-- Learning Note -->
+    <!-- ====================================================== -->
+
+    <p class="info-note">
+        An older Angular approach is not necessarily deprecated.
+        Some APIs remain supported even when newer alternatives are preferred.
+    </p>
+
+</section>

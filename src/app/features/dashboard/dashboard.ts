@@ -30,12 +30,12 @@ export class Dashboard {
     },
     {
       id: 2,
-      title: 'Template-Driven Forms Fundamentals',
+      title: 'Reading Employee Data',
       description:
-        'Explore FormsModule, ngModel, ngForm and template-driven form creation.',
-      route: '',
+        'Learn the READ operation using employee models, Angular Signals, filtering and modern template syntax.',
+      route: '/chapters/chapter-2/learn',
       completed: false,
-      available: false
+      available: true
     },
     {
       id: 3,

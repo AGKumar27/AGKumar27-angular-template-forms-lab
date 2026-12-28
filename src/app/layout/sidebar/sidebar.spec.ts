@@ -48,6 +48,7 @@ describe('Sidebar', () => {
       '.nav-link'
     );
 
-    expect(links.length).toBe(2);
+    expect(links.length).toBe(3);
   });
+
 });

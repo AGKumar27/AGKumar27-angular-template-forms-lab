@@ -1,0 +1,70 @@
+<section class="faq-section">
+
+    <!-- ====================================================== -->
+    <!-- Header -->
+    <!-- ====================================================== -->
+
+    <header class="section-header">
+
+        <div>
+            <h2>{{ heading() }}</h2>
+
+            <p>
+                Explore frequently asked questions related to this topic.
+            </p>
+        </div>
+
+        @if (expandedFaqId() !== null) {
+
+        <button type="button" class="collapse-button" (click)="collapseAll()">
+            Collapse All
+        </button>
+
+        }
+
+    </header>
+
+    <!-- ====================================================== -->
+    <!-- FAQ List -->
+    <!-- ====================================================== -->
+
+    @if (faqs().length > 0) {
+
+    <div class="faq-list">
+
+        @for (faq of faqs(); track faq.id) {
+
+        <article class="faq-item">
+
+            <button type="button" class="faq-question" [attr.aria-expanded]="expandedFaqId() === faq.id"
+                (click)="toggleFaq(faq.id)">
+                <span>{{ faq.question }}</span>
+
+                <span class="faq-icon" aria-hidden="true">
+                    {{ expandedFaqId() === faq.id ? '−' : '+' }}
+                </span>
+            </button>
+
+            @if (expandedFaqId() === faq.id) {
+
+            <div class="faq-answer">
+                <p>{{ faq.answer }}</p>
+            </div>
+
+            }
+
+        </article>
+
+        }
+
+    </div>
+
+    } @else {
+
+    <div class="empty-state">
+        <p>No FAQs are available for this chapter yet.</p>
+    </div>
+
+    }
+
+</section>

@@ -21,6 +21,20 @@ export const routes: Routes = [
                 .then(m => m.ChapterOne)
     },
     {
+        path: 'chapters/chapter-2',
+        title: 'Chapter 2 | Reading Employee Data',
+        loadComponent: () =>
+            import('./features/employees/list-employees/list-employees')
+                .then(m => m.ListEmployees)
+    },
+    {
+        path: 'chapters/chapter-2/learn',
+        title: 'Chapter 2 Learning | Angular Template Forms Lab',
+        loadComponent: () =>
+            import('./features/chapters/chapter-two/chapter-two')
+                .then(m => m.ChapterTwo)
+    },
+    {
         path: '**',
         redirectTo: 'dashboard'
     }

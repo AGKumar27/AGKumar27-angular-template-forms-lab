@@ -1,0 +1,58 @@
+<section class="learning-notes">
+
+    <header class="section-header">
+        <h2>Detailed Learning Notes</h2>
+
+        <p>
+            Select a topic to explore its explanation and important concepts.
+        </p>
+    </header>
+
+    @if (notes().length > 0) {
+
+    <div class="notes-layout">
+
+        <nav class="notes-navigation" aria-label="Learning topics">
+
+            @for (note of notes(); track note.id) {
+
+            <button type="button" class="topic-button" [class.active]="selectedNote()?.id === note.id"
+                [attr.aria-pressed]="selectedNote()?.id === note.id" (click)="selectNote(note.id)">
+                {{ note.title }}
+            </button>
+
+            }
+
+        </nav>
+
+        <article class="note-details" aria-live="polite">
+
+            @if (selectedNote(); as note) {
+
+            <h3>{{ note.title }}</h3>
+
+            <p>{{ note.description }}</p>
+
+            <h4>Key Concepts</h4>
+
+            <ul>
+                @for (point of note.keyPoints; track $index) {
+                <li>{{ point }}</li>
+                }
+            </ul>
+
+            }
+
+        </article>
+
+    </div>
+
+    } @else {
+
+    <div class="empty-notes">
+        <p>No learning notes are available for this chapter yet.</p>
+    </div>
+
+    }
+
+</section>

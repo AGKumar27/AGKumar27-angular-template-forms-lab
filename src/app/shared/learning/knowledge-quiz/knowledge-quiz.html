@@ -1,0 +1,152 @@
+<section class="knowledge-quiz">
+
+  <!-- ====================================================== -->
+  <!-- Header -->
+  <!-- ====================================================== -->
+
+  <header class="quiz-header">
+    <div>
+      <h2>{{ heading() }}</h2>
+
+      <p>
+        Test your understanding of this chapter.
+        Select an answer for every question before submitting.
+      </p>
+    </div>
+
+    <span class="question-count">
+      {{ answeredQuestions() }} / {{ totalQuestions() }} Answered
+    </span>
+  </header>
+
+  <!-- ====================================================== -->
+  <!-- Quiz Questions -->
+  <!-- ====================================================== -->
+
+  @if (questions().length > 0) {
+
+    @for (question of questions(); track question.id; let i = $index) {
+
+      <fieldset class="quiz-question">
+
+        <legend>
+          {{ i + 1 }}. {{ question.question }}
+        </legend>
+
+        <!-- Answer Options -->
+
+        @for (
+          option of question.options;
+          track $index;
+          let j = $index
+        ) {
+
+          <label
+            class="quiz-option"
+            [class.selected]="selectedAnswers()[question.id] === j"
+            [class.correct]="submitted() && question.correctAnswer === j"
+            [class.incorrect]="
+              submitted() &&
+              selectedAnswers()[question.id] === j &&
+              !isCorrect(question)
+            "
+          >
+
+            <input
+              type="radio"
+              [name]="'quiz-' + question.id"
+              [checked]="selectedAnswers()[question.id] === j"
+              [disabled]="submitted()"
+              (change)="selectAnswer(question.id, j)"
+            />
+
+            <span>{{ option }}</span>
+
+          </label>
+
+        }
+
+        <!-- Answer Explanation -->
+
+        @if (submitted()) {
+
+          <div
+            class="answer-explanation"
+            [class.correct]="isCorrect(question)"
+            [class.incorrect]="!isCorrect(question)"
+          >
+
+            <strong>
+              {{ isCorrect(question) ? 'Correct!' : 'Incorrect.' }}
+            </strong>
+
+            <p>{{ question.explanation }}</p>
+
+          </div>
+
+        }
+
+      </fieldset>
+
+    }
+
+    <!-- ==================================================== -->
+    <!-- Quiz Actions -->
+    <!-- ==================================================== -->
+
+    <div class="quiz-actions">
+
+      <button
+        type="button"
+        class="submit-button"
+        [disabled]="!isComplete() || submitted()"
+        (click)="submitQuiz()"
+      >
+        Submit Answers
+      </button>
+
+      <button
+        type="button"
+        class="reset-button"
+        (click)="resetQuiz()"
+      >
+        Reset Quiz
+      </button>
+
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- Quiz Result -->
+    <!-- ==================================================== -->
+
+    @if (submitted()) {
+
+      <div class="quiz-result" role="status">
+
+        <h3>
+          Your Score: {{ score() }} / {{ totalQuestions() }}
+        </h3>
+
+        <p>
+          Percentage: {{ percentage() }}%
+        </p>
+
+        <p>
+          Review the explanations and try again to improve your score.
+        </p>
+
+      </div>
+
+    }
+
+  } @else {
+
+    <!-- Empty State -->
+
+    <div class="empty-state">
+      <p>No quiz questions are available for this chapter yet.</p>
+    </div>
+
+  }
+
+</section>

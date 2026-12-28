@@ -1,0 +1,317 @@
+<section class="employee-directory">
+
+    <!-- ====================================================== -->
+    <!-- Page Header -->
+    <!-- ====================================================== -->
+
+    <header class="directory-header">
+        <div>
+            <span class="eyebrow">CHAPTER 02 • READ OPERATION</span>
+
+            <h1>{{ title() }}</h1>
+
+            <p>{{ description() }}</p>
+        </div>
+    </header>
+
+    <!-- ====================================================== -->
+    <!-- Employee Statistics -->
+    <!-- ====================================================== -->
+
+    <section class="employee-stats" aria-label="Employee statistics">
+
+        <article class="stat-card">
+            <span>Total Employees</span>
+            <strong>{{ totalEmployees() }}</strong>
+        </article>
+
+        <article class="stat-card">
+            <span>Active Employees</span>
+            <strong>{{ activeEmployees() }}</strong>
+        </article>
+
+        <article class="stat-card">
+            <span>Inactive Employees</span>
+            <strong>{{ inactiveEmployees() }}</strong>
+        </article>
+
+        <article class="stat-card">
+            <span>Displayed Employees</span>
+            <strong>{{ displayedEmployees() }}</strong>
+        </article>
+
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- Search and Filters -->
+    <!-- ====================================================== -->
+
+    <section class="filter-panel" aria-label="Employee filters">
+
+        <div class="filter-header">
+            <div>
+                <h2>Search and Filter Employees</h2>
+                <p>Explore how Angular Signals update the employee list.</p>
+            </div>
+
+            <button type="button" class="reset-button" (click)="resetFilters()">
+                Reset Filters
+            </button>
+        </div>
+
+        <div class="filter-grid">
+
+            <!-- Employee Search -->
+
+            <div class="form-field">
+                <label for="employee-search">
+                    Search Employee
+                </label>
+
+                <input id="employee-search" type="search" placeholder="Search by employee name" [value]="searchTerm()"
+                    (input)="updateSearchTerm($any($event.target).value)" />
+            </div>
+
+            <!-- Department Filter -->
+
+            <div class="form-field">
+                <label for="department-filter">
+                    Department
+                </label>
+
+                <select id="department-filter" [value]="selectedDepartment()"
+                    (change)="updateDepartment($any($event.target).value)">
+                    @for (department of departments(); track department) {
+                    <option [value]="department">
+                        {{ department }}
+                    </option>
+                    }
+                </select>
+            </div>
+
+            <!-- Status Filter -->
+
+            <div class="form-field">
+                <label for="status-filter">
+                    Employee Status
+                </label>
+
+                <select id="status-filter" [value]="selectedStatus()"
+                    (change)="updateStatus($any($event.target).value)">
+                    <option value="all">All Employees</option>
+                    <option value="active">Active Employees</option>
+                    <option value="inactive">Inactive Employees</option>
+                </select>
+            </div>
+
+        </div>
+
+        <p class="filter-summary" aria-live="polite">
+            Showing
+            <strong>{{ displayedEmployees() }}</strong>
+            of
+            <strong>{{ totalEmployees() }}</strong>
+            employees
+        </p>
+
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- Employee List -->
+    <!-- ====================================================== -->
+
+    <section class="employee-list-section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Employee Records</h2>
+                <p>Employee information displayed using Angular 21.</p>
+            </div>
+        </div>
+
+        @if (filteredEmployees().length > 0) {
+
+        <div class="employee-grid">
+
+            @for (employee of filteredEmployees(); track employee.id) {
+
+            <article class="employee-card">
+
+                <!-- Employee Card Header -->
+
+                <header class="employee-card-header">
+
+                    <h3>{{ employee.name }}</h3>
+
+                    <span class="status-badge" [class.active]="employee.isActive" [class.inactive]="!employee.isActive">
+                        {{ getEmployeeStatus(employee) }}
+                    </span>
+
+                </header>
+
+                <!-- Employee Card Body -->
+
+                <div class="employee-card-body">
+
+                    <!-- Employee Photo -->
+
+                    <div class="employee-photo">
+
+                        @if (employee.photoPath) {
+
+                        <img [src]="employee.photoPath" [alt]="employee.name + ' profile photo'" loading="lazy" />
+
+                        } @else {
+
+                        <div class="photo-placeholder" aria-hidden="true">
+                            {{ employee.name.charAt(0) }}
+                        </div>
+
+                        }
+
+                    </div>
+
+                    <!-- Employee Details -->
+
+                    <div class="employee-details">
+
+                        <dl>
+
+                            <div class="detail-row">
+                                <dt>Employee ID</dt>
+                                <dd>{{ employee.id }}</dd>
+                            </div>
+
+                            <div class="detail-row">
+                                <dt>Gender</dt>
+                                <dd>{{ employee.gender }}</dd>
+                            </div>
+
+                            <div class="detail-row">
+                                <dt>Date of Birth</dt>
+                                <dd>
+                                    {{ employee.dateOfBirth.toLocaleDateString() }}
+                                </dd>
+                            </div>
+
+                            <div class="detail-row">
+                                <dt>Department</dt>
+                                <dd>{{ employee.department }}</dd>
+                            </div>
+
+                            <div class="detail-row">
+                                <dt>Contact Preference</dt>
+                                <dd>{{ employee.contactPreference }}</dd>
+                            </div>
+
+                            <div class="detail-row">
+                                <dt>Preferred Contact</dt>
+                                <dd>{{ getEmployeeContact(employee) }}</dd>
+                            </div>
+
+                            <div class="detail-row">
+                                <dt>Email</dt>
+                                <dd>
+                                    {{ employee.email ?? 'Not provided' }}
+                                </dd>
+                            </div>
+
+                            <div class="detail-row">
+                                <dt>Phone</dt>
+                                <dd>
+                                    {{ employee.phoneNumber ?? 'Not provided' }}
+                                </dd>
+                            </div>
+
+                            <div class="detail-row">
+                                <dt>Is Active</dt>
+                                <dd>{{ employee.isActive ? 'Yes' : 'No' }}</dd>
+                            </div>
+
+                        </dl>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            }
+
+        </div>
+
+        } @else {
+
+        <!-- Empty State -->
+
+        <div class="empty-state" role="status">
+
+            <h3>No employees found</h3>
+
+            <p>
+                No employee records match your current search or filters.
+            </p>
+
+            <button type="button" class="reset-button" (click)="resetFilters()">
+                Clear Filters
+            </button>
+
+        </div>
+
+        }
+
+    </section>
+
+    <!-- ====================================================== -->
+    <!-- Learning Notes -->
+    <!-- ====================================================== -->
+
+    <section class="learning-notes">
+
+        <h2>What Did We Learn?</h2>
+
+        <ul>
+            <li>
+                How to define a strongly typed Employee interface.
+            </li>
+
+            <li>
+                How to store employee records using Angular Signals.
+            </li>
+
+            <li>
+                How to display employee records using
+                <code>&#64;for</code>.
+            </li>
+
+            <li>
+                How to conditionally display content using
+                <code>&#64;if</code>.
+            </li>
+
+            <li>
+                How to bind employee values using interpolation.
+            </li>
+
+            <li>
+                How to bind image paths using property binding.
+            </li>
+
+            <li>
+                How to filter employee records using computed Signals.
+            </li>
+
+            <li>
+                How to display employee information without Bootstrap.
+            </li>
+        </ul>
+
+        <p class="learning-note">
+            In later chapters, we'll replace the hardcoded employee data
+            with records retrieved from JSON Server using Angular HttpClient
+            and RxJS.
+        </p>
+
+    </section>
+
+</section>

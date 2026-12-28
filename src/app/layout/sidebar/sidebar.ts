@@ -26,6 +26,11 @@ export class Sidebar {
       label: 'Chapter 1: Introduction',
       route: '/chapters/chapter-1',
       icon: '01'
+    },
+    {
+      label: 'Chapter 2: Reading Data',
+      route: '/chapters/chapter-2/learn',
+      icon: '02'
     }
   ]);
 

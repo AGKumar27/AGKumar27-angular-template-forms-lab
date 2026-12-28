@@ -1,0 +1,107 @@
+<section class="interview-section">
+
+    <!-- ====================================================== -->
+    <!-- Header -->
+    <!-- ====================================================== -->
+
+    <header class="section-header">
+        <div>
+            <h2>{{ heading() }}</h2>
+
+            <p>
+                Prepare for Angular interviews with topic-specific questions
+                organized by experience level.
+            </p>
+        </div>
+
+        <span class="question-count">
+            {{ displayedQuestions() }} / {{ totalQuestions() }} Questions
+        </span>
+    </header>
+
+    <!-- ====================================================== -->
+    <!-- Experience Level Filters -->
+    <!-- ====================================================== -->
+
+    <div class="level-filters" aria-label="Interview question levels">
+        @for (level of levels; track level) {
+        <button type="button" class="level-button" [class.active]="selectedLevel() === level"
+            [attr.aria-pressed]="selectedLevel() === level" (click)="selectLevel(level)">
+            {{ level }}
+        </button>
+        }
+    </div>
+
+    <!-- ====================================================== -->
+    <!-- Interview Questions -->
+    <!-- ====================================================== -->
+
+    @if (filteredQuestions().length > 0) {
+
+    <div class="question-list">
+
+        @for (item of filteredQuestions(); track item.id) {
+
+        <article class="question-item">
+
+            <!-- Question -->
+
+            <button type="button" class="question-trigger" [attr.aria-expanded]="expandedQuestionId() === item.id"
+                (click)="toggleAnswer(item.id)">
+                <span class="question-content">
+
+                    <small class="level-badge">
+                        {{ item.level }}
+                    </small>
+
+                    <span>{{ item.question }}</span>
+
+                </span>
+
+                <span class="expand-icon" aria-hidden="true">
+                    {{ expandedQuestionId() === item.id ? '−' : '+' }}
+                </span>
+            </button>
+
+            <!-- Answer -->
+
+            @if (expandedQuestionId() === item.id) {
+            <div class="question-answer">
+                <p>{{ item.answer }}</p>
+            </div>
+            }
+
+        </article>
+        }
+
+    </div>
+
+    } @else {
+
+    <!-- Empty State -->
+
+    <div class="empty-state" role="status">
+        <h3>No questions available</h3>
+
+        <p>
+            There are no interview questions for the selected level.
+        </p>
+    </div>
+
+    }
+
+    <!-- ====================================================== -->
+    <!-- Footer -->
+    <!-- ====================================================== -->
+
+    @if (expandedQuestionId() !== null) {
+
+    <div class="section-footer">
+        <button type="button" class="collapse-button" (click)="collapseAll()">
+            Collapse All Answers
+        </button>
+    </div>
+
+    }
+
+</section>
