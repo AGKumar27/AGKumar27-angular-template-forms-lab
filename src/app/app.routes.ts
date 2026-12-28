@@ -35,6 +35,30 @@ export const routes: Routes = [
                 .then(m => m.ChapterTwo)
     },
     {
+        path: 'chapters/chapter-3',
+        title: 'Chapter 3 | Angular Routing and Navigation',
+        loadComponent: () =>
+            import('./features/chapters/chapter-three/chapter-three')
+                .then(m => m.ChapterThree)
+    },
+    // ============================================================
+    // Chapter 3: Employee Routing Demonstration
+    // ============================================================
+    {
+        path: 'employees/list',
+        title: 'Employee List | Angular Template Forms Lab',
+        loadComponent: () =>
+            import('./features/employees/list-employees/list-employees')
+                .then(m => m.ListEmployees)
+    },
+    {
+        path: 'employees/create',
+        title: 'Create Employee | Angular Template Forms Lab',
+        loadComponent: () =>
+            import('./features/employees/create-employee/create-employee')
+                .then(m => m.CreateEmployee)
+    },
+    {
         path: '**',
         redirectTo: 'dashboard'
     }

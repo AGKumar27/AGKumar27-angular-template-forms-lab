@@ -1,0 +1,224 @@
+<!-- ============================================================ -->
+<!-- Angular Template Forms Lab                                    -->
+<!-- Chapter 3: Angular Routing and Navigation                     -->
+<!-- ============================================================ -->
+
+<section class="chapter-page">
+
+  <!-- ========================================================== -->
+  <!-- Chapter Header                                             -->
+  <!-- ========================================================== -->
+
+  <header class="chapter-header">
+
+    <div class="chapter-introduction">
+
+      <span class="chapter-label">
+        CHAPTER {{ chapterNumber }}
+      </span>
+
+      <h1>{{ title }}</h1>
+
+      <p class="chapter-description">
+        {{ description }}
+      </p>
+
+    </div>
+
+    <a
+      routerLink="/dashboard"
+      class="back-link"
+    >
+      ← Back to Dashboard
+    </a>
+
+  </header>
+
+  <!-- ========================================================== -->
+  <!-- Chapter Overview                                           -->
+  <!-- ========================================================== -->
+
+  <section
+    class="chapter-overview"
+    aria-labelledby="chapter-overview-heading"
+  >
+
+    <div class="section-heading">
+
+      <span class="section-label">
+        CHAPTER OVERVIEW
+      </span>
+
+      <h2 id="chapter-overview-heading">
+        Understanding Angular Navigation
+      </h2>
+
+      <p>
+        Angular Router enables navigation between application
+        views without reloading the entire page.
+      </p>
+
+      <p>
+        In this chapter, we will explore how Angular 21
+        uses standalone components, route configuration,
+        RouterLink, RouterLinkActive, RouterOutlet,
+        redirects, and lazy loading.
+      </p>
+
+    </div>
+
+    <div class="learning-objectives">
+
+      <h3>What You Will Learn</h3>
+
+      <ul>
+        <li>Understand Angular routing and navigation.</li>
+        <li>Configure routes using the Routes type.</li>
+        <li>Register routing using provideRouter().</li>
+        <li>Navigate between components using RouterLink.</li>
+        <li>Highlight active links using RouterLinkActive.</li>
+        <li>Render routed components using RouterOutlet.</li>
+        <li>Configure default redirects and wildcard routes.</li>
+        <li>Implement lazy loading using loadComponent().</li>
+        <li>Test navigation using Vitest and Playwright.</li>
+      </ul>
+
+    </div>
+
+  </section>
+
+  <!-- ========================================================== -->
+  <!-- Existing Application Routing Demonstration                 -->
+  <!-- ========================================================== -->
+
+  <section
+    class="routing-demonstration"
+    aria-labelledby="routing-demo-heading"
+  >
+
+    <div class="section-heading">
+
+      <span class="section-label">
+        INTERACTIVE DEMONSTRATION
+      </span>
+
+      <h2 id="routing-demo-heading">
+        Explore Angular Routing
+      </h2>
+
+      <p>
+        Our Angular Template Forms Lab already uses
+        lazy-loaded routes and a persistent application shell.
+      </p>
+
+      <p>
+        Navigate between the dashboard, Chapter 1,
+        and Chapter 2 to observe how Angular replaces
+        the routed component while keeping the header
+        and sidebar visible.
+      </p>
+
+    </div>
+
+    <div class="demo-links">
+
+      <a
+        routerLink="/dashboard"
+        class="demo-link"
+      >
+        Open Dashboard →
+      </a>
+
+      <a
+        routerLink="/chapters/chapter-1"
+        class="demo-link"
+      >
+        Open Chapter 1 →
+      </a>
+
+      <a
+        routerLink="/chapters/chapter-2/learn"
+        class="demo-link"
+      >
+        Open Chapter 2 →
+      </a>
+
+    </div>
+
+    <div class="demo-note">
+
+      <strong>Coming Next:</strong>
+
+      We will create separate Employee List and
+      Employee Create routes to demonstrate navigation
+      between two employee components.
+
+    </div>
+
+  </section>
+
+  <!-- ========================================================== -->
+  <!-- Detailed Learning Notes                                    -->
+  <!-- ========================================================== -->
+
+  <app-learning-notes
+    [notes]="notes"
+  />
+
+  <!-- ========================================================== -->
+  <!-- Angular 5 vs Angular 21 Comparison                          -->
+  <!-- ========================================================== -->
+
+  <app-version-comparison
+    [comparisons]="comparisons"
+    heading="Angular 5 vs Angular 21 Routing"
+  />
+
+  <!-- ========================================================== -->
+  <!-- Frequently Asked Questions                                 -->
+  <!-- ========================================================== -->
+
+  <app-faq
+    [faqs]="faqs"
+    heading="Chapter 3 FAQs"
+  />
+
+  <!-- ========================================================== -->
+  <!-- Interview Questions                                        -->
+  <!-- ========================================================== -->
+
+  <app-interview-questions
+    [questions]="interviews"
+    heading="Chapter 3 Interview Questions"
+  />
+
+  <!-- ========================================================== -->
+  <!-- Knowledge Quiz                                             -->
+  <!-- ========================================================== -->
+
+  <app-knowledge-quiz
+    [questions]="quiz"
+    heading="Chapter 3 Knowledge Quiz"
+  />
+
+  <!-- ========================================================== -->
+  <!-- Chapter Footer                                             -->
+  <!-- ========================================================== -->
+
+  <footer class="chapter-footer">
+
+    <p>
+      You have explored the fundamentals of Angular
+      routing and navigation.
+    </p>
+
+    <a
+      routerLink="/dashboard"
+      class="footer-link"
+    >
+      Return to Dashboard →
+    </a>
+
+  </footer>
+
+</section>

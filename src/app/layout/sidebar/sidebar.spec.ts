@@ -48,7 +48,50 @@ describe('Sidebar', () => {
       '.nav-link'
     );
 
-    expect(links.length).toBe(3);
+    expect(links.length).toBe(6);
+  });
+
+  it('should include Chapter 3 routing navigation', () => {
+    const chapterThree = component.navigationItems().find(
+      item => item.route === '/chapters/chapter-3'
+    );
+
+    expect(chapterThree).toBeDefined();
+    expect(chapterThree?.label).toBe('Chapter 3: Routing');
+    expect(chapterThree?.icon).toBe('03');
+  });
+
+  it('should include Employee List navigation', () => {
+    const employeeList = component.navigationItems().find(
+      item => item.route === '/employees/list'
+    );
+
+    expect(employeeList).toBeDefined();
+    expect(employeeList?.label).toBe('Employee List');
+    expect(employeeList?.icon).toBe('EL');
+  });
+
+  it('should include Create Employee navigation', () => {
+    const createEmployee = component.navigationItems().find(
+      item => item.route === '/employees/create'
+    );
+
+    expect(createEmployee).toBeDefined();
+    expect(createEmployee?.label).toBe('Create Employee');
+    expect(createEmployee?.icon).toBe('CE');
+  });
+
+  it('should render employee navigation links', () => {
+    const element = fixture.nativeElement as HTMLElement;
+
+    const links = Array.from(
+      element.querySelectorAll<HTMLAnchorElement>('a')
+    );
+
+    const routes = links.map(link => link.getAttribute('href'));
+
+    expect(routes).toContain('/employees/list');
+    expect(routes).toContain('/employees/create');
   });
 
 });

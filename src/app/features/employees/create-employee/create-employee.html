@@ -1,0 +1,133 @@
+<!-- ============================================================ -->
+<!-- Angular Template Forms Lab                                    -->
+<!-- Chapter 3: Angular Routing and Navigation                     -->
+<!-- Create Employee Demonstration                                 -->
+<!-- ============================================================ -->
+
+<section class="create-employee-page">
+
+    <!-- ========================================================== -->
+    <!-- Page Header                                                -->
+    <!-- ========================================================== -->
+
+    <header class="page-header">
+
+        <div class="page-introduction">
+
+            <span class="page-label">
+                CHAPTER 3 · ROUTING DEMONSTRATION
+            </span>
+
+            <h1>{{ title }}</h1>
+
+            <p class="page-description">
+                {{ description }}
+            </p>
+
+        </div>
+
+        <a class="back-link" [routerLink]="chapterRoute">
+            ← Back to Chapter 3
+        </a>
+
+    </header>
+
+    <!-- ========================================================== -->
+    <!-- Routing Demonstration                                      -->
+    <!-- ========================================================== -->
+
+    <section class="routing-overview" aria-labelledby="routing-overview-heading">
+
+        <span class="section-label">
+            INTERACTIVE ROUTING
+        </span>
+
+        <h2 id="routing-overview-heading">
+            Understanding Component Navigation
+        </h2>
+
+        <p>
+            Angular Router displays the component associated with
+            the current URL inside the application's RouterOutlet.
+        </p>
+
+        <p>
+            Select <strong>Employee List</strong> to view existing
+            employees, or select <strong>Create Employee</strong>
+            to return to this page.
+        </p>
+
+        <div class="route-information">
+
+            <div class="route-item">
+
+                <span class="route-label">
+                    Employee List Route
+                </span>
+
+                <code>{{ listRoute }}</code>
+
+            </div>
+
+            <div class="route-item">
+
+                <span class="route-label">
+                    Create Employee Route
+                </span>
+
+                <code>{{ createRoute }}</code>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- Future Template-Driven Form                                -->
+    <!-- ========================================================== -->
+
+    <section class="form-placeholder" aria-labelledby="form-placeholder-heading">
+
+        <span class="section-label">
+            UPCOMING PRACTICAL
+        </span>
+
+        <h2 id="form-placeholder-heading">
+            Employee Creation Form
+        </h2>
+
+        <p>
+            {{ formStatus }}
+        </p>
+
+        <div class="placeholder-note">
+
+            <strong>Coming Soon:</strong>
+
+            We will implement employee creation using
+            FormsModule, ngModel, two-way data binding,
+            validation, and form submission.
+
+        </div>
+
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- Chapter Navigation                                         -->
+    <!-- ========================================================== -->
+
+    <footer class="page-footer">
+
+        <p>
+            Continue learning Angular routing and navigation
+            in Chapter 3.
+        </p>
+
+        <a class="footer-link" [routerLink]="chapterRoute">
+            Return to Chapter 3 →
+        </a>
+
+    </footer>
+
+</section>
