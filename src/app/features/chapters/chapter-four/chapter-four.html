@@ -1,0 +1,423 @@
+<!-- ============================================================ -->
+<!-- Angular Template Forms Lab                                    -->
+<!-- Chapter 4: Angular Base Href                                  -->
+<!-- ============================================================ -->
+
+<section class="chapter-page">
+
+  <!-- ========================================================== -->
+  <!-- Chapter Header                                             -->
+  <!-- ========================================================== -->
+
+  <header class="chapter-header">
+
+    <div class="chapter-introduction">
+
+      <span class="chapter-label">
+        CHAPTER {{ chapterNumber }}
+      </span>
+
+      <h1>{{ title }}</h1>
+
+      <p class="chapter-description">
+        {{ description }}
+      </p>
+
+    </div>
+
+    <a
+      class="back-link"
+      [routerLink]="dashboardRoute"
+    >
+      ← Back to Dashboard
+    </a>
+
+  </header>
+
+  <!-- ========================================================== -->
+  <!-- Chapter Overview                                           -->
+  <!-- ========================================================== -->
+
+  <section
+    class="chapter-overview"
+    aria-labelledby="chapter-overview-heading"
+  >
+
+    <span class="section-label">
+      CHAPTER OVERVIEW
+    </span>
+
+    <h2 id="chapter-overview-heading">
+      Understanding Angular Base Href
+    </h2>
+
+    <p>
+      The HTML base element defines the base URL used by the browser
+      to resolve relative URLs.
+    </p>
+
+    <p>
+      Angular Router also uses the configured base path to construct
+      navigation URLs.
+    </p>
+
+    <div class="learning-objectives">
+
+      <h3>What You Will Learn</h3>
+
+      <ul>
+        <li>Understand the purpose of the HTML base element.</li>
+        <li>Configure root-level deployment.</li>
+        <li>Understand deployment under a subdirectory.</li>
+        <li>Differentiate relative and root-relative URLs.</li>
+        <li>Understand how Angular Router uses the base path.</li>
+        <li>Configure base href during production builds.</li>
+        <li>Troubleshoot missing assets and navigation errors.</li>
+        <li>Test deployment using Vitest and Playwright.</li>
+      </ul>
+
+    </div>
+
+  </section>
+
+  <!-- ========================================================== -->
+  <!-- Root Deployment                                            -->
+  <!-- ========================================================== -->
+
+  <section
+    class="deployment-section"
+    aria-labelledby="root-deployment-heading"
+  >
+
+    <span class="section-label">
+      ROOT DEPLOYMENT
+    </span>
+
+    <h2 id="root-deployment-heading">
+      Application Hosted at the Domain Root
+    </h2>
+
+    <p>
+      During local development, our Angular application uses
+      the domain root as its base path.
+    </p>
+
+    <div class="code-example">
+
+      <span class="code-label">
+        index.html
+      </span>
+
+      <code>
+        &lt;base href="/"&gt;
+      </code>
+
+    </div>
+
+    <p>
+      With this configuration, the following application
+      routes resolve from the root URL.
+    </p>
+
+    <div class="route-examples">
+
+      <div class="route-example">
+        <span>Dashboard</span>
+        <code>/dashboard</code>
+      </div>
+
+      <div class="route-example">
+        <span>Employee List</span>
+        <code>/employees/list</code>
+      </div>
+
+      <div class="route-example">
+        <span>Create Employee</span>
+        <code>/employees/create</code>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ========================================================== -->
+  <!-- Subdirectory Deployment                                    -->
+  <!-- ========================================================== -->
+
+  <section
+    class="deployment-section"
+    aria-labelledby="subdirectory-deployment-heading"
+  >
+
+    <span class="section-label">
+      SUBDIRECTORY DEPLOYMENT
+    </span>
+
+    <h2 id="subdirectory-deployment-heading">
+      Application Hosted Under /emp/
+    </h2>
+
+    <p>
+      When deploying an Angular application under a
+      subdirectory such as /emp/, configure the base href
+      to match the deployment location.
+    </p>
+
+    <div class="code-example">
+
+      <span class="code-label">
+        Deployment Base Href
+      </span>
+
+      <code>
+        &lt;base href="/emp/"&gt;
+      </code>
+
+    </div>
+
+    <div class="route-examples">
+
+      <div class="route-example">
+        <span>Dashboard</span>
+        <code>/emp/dashboard</code>
+      </div>
+
+      <div class="route-example">
+        <span>Employee List</span>
+        <code>/emp/employees/list</code>
+      </div>
+
+      <div class="route-example">
+        <span>Create Employee</span>
+        <code>/emp/employees/create</code>
+      </div>
+
+    </div>
+
+    <div class="info-note">
+
+      <strong>Important:</strong>
+
+      These are deployment examples. We are not changing
+      the application's current base href.
+
+    </div>
+
+  </section>
+
+  <!-- ========================================================== -->
+  <!-- Relative URL Demonstration                                 -->
+  <!-- ========================================================== -->
+
+  <section
+    class="deployment-section"
+    aria-labelledby="relative-url-heading"
+  >
+
+    <span class="section-label">
+      URL RESOLUTION
+    </span>
+
+    <h2 id="relative-url-heading">
+      Relative vs. Root-Relative URLs
+    </h2>
+
+    <p>
+      Relative resource URLs are resolved against the
+      document base URL. Root-relative URLs begin at
+      the domain root.
+    </p>
+
+    <div class="route-examples">
+
+      <div class="route-example">
+        <span>Relative Image URL</span>
+        <code>images/mark.png</code>
+      </div>
+
+      <div class="route-example">
+        <span>Root-Relative Image URL</span>
+        <code>/images/mark.png</code>
+      </div>
+
+    </div>
+
+    <div class="info-note">
+
+      <strong>Example:</strong>
+
+      With a base href of /emp/, the relative image path
+      images/mark.png resolves under /emp/images/mark.png.
+      The root-relative path /images/mark.png still resolves
+      from the domain root.
+
+    </div>
+
+  </section>
+
+  <!-- ========================================================== -->
+  <!-- Angular CLI Build Demonstration                            -->
+  <!-- ========================================================== -->
+
+  <section
+    class="deployment-section"
+    aria-labelledby="build-heading"
+  >
+
+    <span class="section-label">
+      ANGULAR CLI
+    </span>
+
+    <h2 id="build-heading">
+      Configuring Base Href During Build
+    </h2>
+
+    <p>
+      Angular CLI allows us to configure the base href
+      when creating a production build.
+    </p>
+
+    <div class="code-example">
+
+      <span class="code-label">
+        Command
+      </span>
+
+      <code>
+        ng build --base-href /emp/
+      </code>
+
+    </div>
+
+    <p>
+      The generated application must be deployed under
+      the corresponding server subdirectory.
+    </p>
+
+    <div class="info-note">
+
+      <strong>Deployment Reminder:</strong>
+
+      A successful build does not automatically configure
+      the web server to support deep links. The server must
+      also be configured to serve the Angular application
+      entry page for client-side routes.
+
+    </div>
+
+  </section>
+
+  <!-- ========================================================== -->
+  <!-- Existing Application Navigation                            -->
+  <!-- ========================================================== -->
+
+  <section
+    class="navigation-demonstration"
+    aria-labelledby="navigation-heading"
+  >
+
+    <span class="section-label">
+      INTERACTIVE DEMONSTRATION
+    </span>
+
+    <h2 id="navigation-heading">
+      Explore Existing Application Routes
+    </h2>
+
+    <p>
+      Use the links below to observe Angular navigation
+      with our current root-level base href.
+    </p>
+
+    <div class="demo-links">
+
+      <a
+        class="demo-link"
+        [routerLink]="dashboardRoute"
+      >
+        Open Dashboard →
+      </a>
+
+      <a
+        class="demo-link"
+        [routerLink]="employeeListRoute"
+      >
+        Open Employee List →
+      </a>
+
+      <a
+        class="demo-link"
+        [routerLink]="employeeCreateRoute"
+      >
+        Open Create Employee →
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- ========================================================== -->
+  <!-- Learning Notes                                             -->
+  <!-- ========================================================== -->
+
+  <app-learning-notes
+    [notes]="notes"
+  />
+
+  <!-- ========================================================== -->
+  <!-- Angular Version Comparison                                 -->
+  <!-- ========================================================== -->
+
+  <app-version-comparison
+    [comparisons]="comparisons"
+    heading="Angular 5 vs Angular 21 Base Href"
+  />
+
+  <!-- ========================================================== -->
+  <!-- Frequently Asked Questions                                 -->
+  <!-- ========================================================== -->
+
+  <app-faq
+    [faqs]="faqs"
+    heading="Chapter 4 FAQs"
+  />
+
+  <!-- ========================================================== -->
+  <!-- Interview Questions                                        -->
+  <!-- ========================================================== -->
+
+  <app-interview-questions
+    [questions]="interviews"
+    heading="Chapter 4 Interview Questions"
+  />
+
+  <!-- ========================================================== -->
+  <!-- Knowledge Quiz                                             -->
+  <!-- ========================================================== -->
+
+  <app-knowledge-quiz
+    [questions]="quiz"
+    heading="Chapter 4 Knowledge Quiz"
+  />
+
+  <!-- ========================================================== -->
+  <!-- Chapter Footer                                             -->
+  <!-- ========================================================== -->
+
+  <footer class="chapter-footer">
+
+    <p>
+      You have explored how Angular uses base href
+      for navigation and deployment.
+    </p>
+
+    <a
+      class="footer-link"
+      [routerLink]="dashboardRoute"
+    >
+      Return to Dashboard →
+    </a>
+
+  </footer>
+
+</section>

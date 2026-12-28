@@ -41,9 +41,6 @@ export const routes: Routes = [
             import('./features/chapters/chapter-three/chapter-three')
                 .then(m => m.ChapterThree)
     },
-    // ============================================================
-    // Chapter 3: Employee Routing Demonstration
-    // ============================================================
     {
         path: 'employees/list',
         title: 'Employee List | Angular Template Forms Lab',
@@ -57,6 +54,13 @@ export const routes: Routes = [
         loadComponent: () =>
             import('./features/employees/create-employee/create-employee')
                 .then(m => m.CreateEmployee)
+    },
+    {
+        path: 'chapters/chapter-4',
+        title: 'Chapter 4 | Angular Base Href',
+        loadComponent: () =>
+            import('./features/chapters/chapter-four/chapter-four')
+                .then(m => m.ChapterFour)
     },
     {
         path: '**',

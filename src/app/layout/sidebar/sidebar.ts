@@ -46,6 +46,11 @@ export class Sidebar {
       label: 'Chapter 3: Routing',
       route: '/chapters/chapter-3',
       icon: '03'
+    },
+    {
+      label: 'Chapter 4: Base Href',
+      route: '/chapters/chapter-4',
+      icon: '04'
     }
   ]);
 

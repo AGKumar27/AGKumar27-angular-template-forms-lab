@@ -48,7 +48,7 @@ describe('Sidebar', () => {
       '.nav-link'
     );
 
-    expect(links.length).toBe(6);
+    expect(links.length).toBe(7);
   });
 
   it('should include Chapter 3 routing navigation', () => {

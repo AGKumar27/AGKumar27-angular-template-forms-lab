@@ -54,6 +54,15 @@ export class Dashboard {
       route: '',
       completed: false,
       available: false
+    },
+    {
+      id: 4,
+      title: 'Angular Base Href',
+      description:
+        'Understand Angular 21 base href, root and subdirectory deployment, relative URLs, asset resolution, and production build configuration.',
+      route: '/chapters/chapter-4',
+      completed: false,
+      available: true
     }
   ]);
 

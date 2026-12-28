@@ -22,8 +22,8 @@ describe('Dashboard', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should display four chapters', () => {
-    expect(component.totalChapters()).toBe(4);
+  it('should display five chapters', () => {
+    expect(component.totalChapters()).toBe(5);
   });
 
   it('should initially show zero completed chapters', () => {
@@ -43,10 +43,11 @@ describe('Dashboard', () => {
     );
   });
 
-  it('should render four chapter cards', () => {
+  it('should render five chapter cards', () => {
     const cards =
       fixture.nativeElement.querySelectorAll('.chapter-card');
 
-    expect(cards.length).toBe(4);
+    expect(cards.length).toBe(5);
   });
+  
 });

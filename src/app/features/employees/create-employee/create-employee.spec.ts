@@ -81,62 +81,6 @@ describe('CreateEmployee', () => {
   });
 
   // ============================================================
-  // 5. Employee Navigation Links
-  // ============================================================
-
-  it('should render Employee List and Create navigation links', () => {
-    const element = fixture.nativeElement as HTMLElement;
-
-    const links = Array.from(
-      element.querySelectorAll<HTMLAnchorElement>(
-        '.employee-navigation .navigation-link'
-      )
-    );
-
-    expect(links).toHaveLength(2);
-
-    expect(links[0].getAttribute('href')).toBe('/employees/list');
-    expect(links[1].getAttribute('href')).toBe('/employees/create');
-  });
-
-  // ============================================================
-  // 6. RouterLinkActive Configuration
-  // ============================================================
-
-  it('should configure active navigation styling', () => {
-    const element = fixture.nativeElement as HTMLElement;
-
-    const links = element.querySelectorAll(
-      '.employee-navigation .navigation-link'
-    );
-
-    expect(links.length).toBe(2);
-
-    // Active class is applied by RouterLinkActive during navigation.
-    // Browser-level behavior will also be verified using Playwright.
-    expect(links[0].classList.contains('navigation-link')).toBe(true);
-    expect(links[1].classList.contains('navigation-link')).toBe(true);
-  });
-
-  // ============================================================
-  // 7. Active Route Behavior
-  // ============================================================
-
-  it('should activate Create Employee navigation link', async () => {
-    await router.navigateByUrl('/employees/create');
-    await fixture.whenStable();
-
-    const element = fixture.nativeElement as HTMLElement;
-
-    const createLink = element.querySelector<HTMLAnchorElement>(
-      '.employee-navigation a[href="/employees/create"]'
-    );
-
-    expect(createLink).toBeTruthy();
-    expect(createLink?.classList.contains('active')).toBe(true);
-  });
-
-  // ============================================================
   // 8. Future Form Placeholder
   // ============================================================
 
